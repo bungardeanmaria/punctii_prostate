@@ -2,46 +2,407 @@
 <html lang="ro">
 <head>
   <meta charset="utf-8" />
-  <title>Template Center</title>
+  <title>Centru Template-uri Patologie</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
   <style>
-    :root { --bd:#e5e7eb; --muted:#64748b; }
-    body { font-family: system-ui, Segoe UI, Roboto, Arial, sans-serif; margin:24px; background:#fafafa; }
-    h1 { margin:0 0 12px; }
-    p.muted { color:var(--muted); }
-    .grid { display:grid; gap:16px; }
-    .cards { display:grid; gap:16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-    .card { background:#fff; border:1px solid var(--bd); border-radius:14px; padding:16px; }
-    .card h3 { margin:0 0 8px; font-size:18px; }
-    .card p { margin:0 0 12px; color:#334155; }
-    .card a { display:inline-block; text-decoration:none; background:#0ea5e9; color:#fff; padding:10px 14px; border-radius:10px; }
-    .card a.secondary { background:#64748b; }
+    :root {
+      --primary-color: #0f172a;
+      --accent-blue: #0284c7;
+      --accent-green: #059669;
+      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --card-border: 1px solid rgba(226, 232, 240, 0.8);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      --shadow-hover: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html[data-theme="dark"] {
+      --primary-color: #f1f5f9;
+      --accent-blue: #0284c7;
+      --accent-green: #059669;
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1a2847 100%);
+      --text-main: #e2e8f0;
+      --text-muted: #cbd5e1;
+      --card-bg: rgba(30, 41, 59, 0.9);
+      --card-border: 1px solid rgba(71, 85, 105, 0.8);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+      --shadow-hover: 0 20px 25px -5px rgba(0,0,0,0.4), 0 10px 10px -5px rgba(0,0,0,0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 860px;
+      width: 100%;
+      text-align: center;
+    }
+
+    header {
+      margin-bottom: 40px;
+      animation: fadeInDown 0.6s ease-out;
+      position: relative;
+    }
+
+    .dark-mode-toggle {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    html[data-theme="dark"] .dark-mode-toggle {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: rgba(71, 85, 105, 0.8);
+    }
+
+    .dark-mode-toggle:hover {
+      transform: scale(1.1);
+      box-shadow: var(--shadow-md);
+    }
+
+    .logo-container {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    html[data-theme="dark"] .logo-container {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: rgba(71, 85, 105, 0.8);
+    }
+
+    .logo-container svg {
+      width: 32px;
+      height: 32px;
+      color: var(--accent-blue);
+    }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary-color);
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+      transition: var(--transition);
+    }
+
+    html[data-theme="dark"] h1 {
+      color: #f1f5f9;
+    }
+
+    p.muted {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .cards {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      margin-top: 16px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @media (max-width: 480px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      backdrop-filter: blur(10px);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      transition: var(--transition);
+    }
+
+    .card.blue-theme::before { background: var(--accent-blue); }
+    .card.green-theme::before { background: var(--accent-green); }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(226, 232, 240, 0.4);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary-color);
+      line-height: 1.2;
+      transition: var(--transition);
+    }
+
+    html[data-theme="dark"] .card h3 {
+      color: #f1f5f9;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .blue-theme .badge {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    html[data-theme="dark"] .blue-theme .badge {
+      background: rgba(2, 132, 199, 0.2);
+      color: #38bdf8;
+    }
+
+    .green-theme .badge {
+      background: #d1fae5;
+      color: #047857;
+    }
+
+    html[data-theme="dark"] .green-theme .badge {
+      background: rgba(5, 150, 105, 0.2);
+      color: #6ee7b7;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 28px;
+      flex-grow: 1;
+      transition: var(--transition);
+    }
+
+    html[data-theme="dark"] .card p {
+      color: #cbd5e1;
+    }
+
+    .card a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: white;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .blue-theme a {
+      background: var(--accent-blue);
+    }
+
+    .blue-theme a:hover {
+      background: #026ca3;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+    }
+
+    .green-theme a {
+      background: var(--accent-green);
+    }
+
+    .green-theme a:hover {
+      background: #047857;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+    }
+
+    .card a svg {
+      width: 16px;
+      height: 16px;
+      transition: var(--transition);
+    }
+
+    .card a:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* Keyframes */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>Generator rapoarte – Template-uri</h1>
-  <p class="muted">Alege un template. Se deschide într-un tab nou. Poți avea mai multe template-uri deschise simultan.</p>
+  <div class="container">
+    <header>
+      <button id="darkModeToggle" class="dark-mode-toggle" title="Toggle dark mode">🌙</button>
+      <div class="logo-container">
+        <!-- Medical Heart/Pulse SVG -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+      </div>
+      <h1>Generator Rapoarte Patologie</h1>
+      <p class="muted">Alegeți template-ul dorit de mai jos pentru a genera rapoartele patologice. Șabloanele se deschid în file noi, permițând lucrul simultan.</p>
+    </header>
 
-  <div class="cards">
-    <div class="card" style="border-top: 4px solid #0284c7; background: #f0f7ff;">
-      <h3>pbp general <span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;">Template 1</span></h3>
-      <p>Bază / Mijloc / Vârf — Generator text cu X/Y/A/B/C/D per fragment, totaluri E/F/G/H/I.</p>
-      <a href="template-1-prostata.html" target="_blank" rel="noopener" style="background: #0284c7;">Deschide Template 1</a>
-    </div>
-    <div class="card" style="border-top: 4px solid #059669; background: #f0fdf4;">
-      <h3>pbp medicover <span style="background: #d1fae5; color: #047857; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;">Template 2</span></h3>
-      <p>Posterior / Mijlociu / Anterior — Versiunea Medicover cu grupuri + per-rând include.</p>
-      <a href="template-2-prostata.html" target="_blank" rel="noopener" style="background: #059669;">Deschide Template 2</a>
-    </div>
+    <div class="cards">
+      <!-- Card Template 1 -->
+      <div class="card blue-theme">
+        <div class="card-header">
+          <h3>pbp general</h3>
+          <span class="badge">Template 1</span>
+        </div>
+        <p>Șablon standardizat pentru fragmente prostatice (Bază / Mijloc / Vârf). Include calcul automat al lungimii totale tumorale, gradare Gleason dominantă și secundară, și generare instantanee de text.</p>
+        <a href="template-1-prostata.html" target="_blank" rel="noopener">
+          Deschide Template 1
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
 
-    <!-- Adaugă aici alte template-uri când vrei -->
-    <!--
-    <div class="card">
-      <h3>Template: Xyz</h3>
-      <p>Descriere scurtă…</p>
-      <a href="template-xyz.html" target="_blank" rel="noopener">Deschide</a>
+      <!-- Card Template 2 -->
+      <div class="card green-theme">
+        <div class="card-header">
+          <h3>pbp medicover</h3>
+          <span class="badge">Template 2</span>
+        </div>
+        <p>Șablon dedicat Medicover pentru fragmente prostatice (Posterior / Mijlociu / Anterior). Structurat cu logică avansată de includere pe rând/grupuri și configurare extinsă.</p>
+        <a href="template-2-prostata.html" target="_blank" rel="noopener">
+          Deschide Template 2
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
     </div>
-    -->
   </div>
+
+  <script>
+    /* ========== DARK MODE ========== */
+    function initDarkMode() {
+      const htmlElement = document.documentElement;
+      const toggle = document.getElementById('darkModeToggle');
+      const savedTheme = localStorage.getItem('theme') || 'light';
+
+      // Set initial theme
+      if (savedTheme === 'dark') {
+        htmlElement.setAttribute('data-theme', 'dark');
+        toggle.textContent = '☀️';
+      } else {
+        htmlElement.removeAttribute('data-theme');
+        toggle.textContent = '🌙';
+      }
+
+      // Toggle event
+      toggle.addEventListener('click', () => {
+        const currentTheme = htmlElement.getAttribute('data-theme') || 'light';
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+        if (newTheme === 'dark') {
+          htmlElement.setAttribute('data-theme', 'dark');
+          toggle.textContent = '☀️';
+        } else {
+          htmlElement.removeAttribute('data-theme');
+          toggle.textContent = '🌙';
+        }
+
+        localStorage.setItem('theme', newTheme);
+      });
+    }
+
+    // Initialize on page load
+    initDarkMode();
+  </script>
 </body>
 </html>
